@@ -4,13 +4,23 @@ Guidance for working in this repository.
 
 ## Rules
 
-The rules are those of GalapagOS and of DSX. Read both first, all of them:
+The rules are those of DSX: read
+[`AGENTS.md` on the `develop` branch of `thisisthepy/desktop-subsystem-for-everything`](https://github.com/thisisthepy/desktop-subsystem-for-everything/blob/develop/AGENTS.md)
+first, all of it. This file has only what is different here.
 
-- [`AGENTS.md` on the `develop` branch of `OpenGalapagOS/GalapagOS`](https://github.com/OpenGalapagOS/GalapagOS/blob/develop/AGENTS.md)
-- [`AGENTS.md` on the `develop` branch of `thisisthepy/desktop-subsystem-for-everything`](https://github.com/thisisthepy/desktop-subsystem-for-everything/blob/develop/AGENTS.md)
+Every part of GalapagOS keeps these as well:
 
-The requirements (`O-FR-*`, `O-NFR-*`), the decisions, the plan and its stages (`G*`) are in GalapagOS's
-documents. This file has only what is different here.
+- **Nothing of Apple's is in it:** no SDK, no file of macOS or iOS, no font, no SF Symbols. What Apple
+  publishes as source is fetched at a pinned version and patched, and is not in the repository.
+- **A licence is checked file by file before code is taken over.** It has to fit beside Apache-2.0. Code
+  that names no licence is not taken, and neither is Darling's code under the GPL-3.0.
+- **It runs inside the guest.** What reaches the computer outside is DSX's work.
+- **An app built for macOS or iOS runs unchanged**, so names, symbols and class layouts are the same as
+  Apple's, and not only the calls.
+- **Nothing is made up.** A function that is not written yet says so, and gives no false answer.
+
+GalapagOS's plan, and the repository that puts the parts together, are not public yet. When a change needs
+a decision from there, say so in the pull request.
 
 ## Branches
 
@@ -19,12 +29,12 @@ pull request.
 
 ## What to know before a change
 
-- Stage G10, and G7 for the sounds AppKit plays. O-FR-16 is the requirement.
-- **FFmpeg is built without its GPL and non-free parts**, is linked as a library that can be replaced, and
-  its version is pinned in GalapagOS.
+- **Done means:** an app makes a sound and plays an H.264 video. The sounds AppKit plays come first.
+- **FFmpeg is built without its GPL and non-free parts**, and is linked as a library that can be
+  replaced.
 - **No call to a sound or camera interface of an operating system outside the guest.**
-- **Versions are pinned in GalapagOS** (`systems/versions.toml`), those of the sources and that of this
-  repository. Nothing is pinned here.
+- **Versions are decided in one place for all parts**, the repository that puts them together. Ask in the
+  pull request before taking another version of a source.
 - **Fetched sources and build outputs stay out of git**, in `.scratch/` and `build/`.
-- **What belongs here and what does not** is in the README, under "Where it ends". A change that moves
-  that line is made in GalapagOS's documents first.
+- **What belongs here and what does not** is in the README, under "Where it ends". Ask
+  before a change that moves that line, because another repository changes with it.
