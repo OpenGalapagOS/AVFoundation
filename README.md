@@ -14,8 +14,8 @@
 Playing and recording sound, and showing and making video. This repository is for the frameworks an app
 calls for these, from the raw samples of a sound up to a player with one button.
 
-[GalapagOS](https://github.com/OpenGalapagOS/GalapagOS) is where the parts are put together and the
-version of each is pinned.
+The parts are put together, and the version of each is pinned, in a repository of GalapagOS that is not
+public yet.
 
 ## Status
 
