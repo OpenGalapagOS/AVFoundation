@@ -19,8 +19,9 @@ Every part of GalapagOS keeps these as well:
   Apple's, and not only the calls.
 - **Nothing is made up.** A function that is not written yet says so, and gives no false answer.
 
-GalapagOS's plan, and the repository that puts the parts together, are not public yet. When a change needs
-a decision from there, say so in the pull request.
+The plan, the requirements and the decisions for all parts are in
+[GalapagOS](https://github.com/OpenGalapagOS/GalapagOS/tree/develop), on its `develop` branch. When a change needs
+a new decision there, say so in the pull request.
 
 ## Branches
 
@@ -33,8 +34,8 @@ pull request.
 - **FFmpeg is built without its GPL and non-free parts**, and is linked as a library that can be
   replaced.
 - **No call to a sound or camera interface of an operating system outside the guest.**
-- **Versions are decided in one place for all parts**, the repository that puts them together. Ask in the
-  pull request before taking another version of a source.
+- **Versions are pinned in one place for all parts**, `systems/versions.toml` of GalapagOS. To take another
+  version of a source, change it there first.
 - **Fetched sources and build outputs stay out of git**, in `.scratch/` and `build/`.
 - **What belongs here and what does not** is in the README, under "Where it ends". Ask
   before a change that moves that line, because another repository changes with it.
